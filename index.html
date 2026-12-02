@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCC-CSD701 | Software Engineering MCQ Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-badge">PCC-CSD701</span>
+          <div class="brand-text">
+            <h1>Software Engineering</h1>
+            <p class="subtitle">Question Bank Quiz &bull; 205 MCQs &bull; Auto-Saved Locally</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="short_question_QB.txt" target="_blank" rel="noopener" class="btn btn-ghost" title="Open Short Answer Questions (.txt)">
+          <span class="icon">&#128221;</span>
+          <span class="btn-label">Short Qs</span>
+        </a>
+        <a href="long_questions_QB.txt" target="_blank" rel="noopener" class="btn btn-ghost" title="Open Long Answer Questions (.txt)">
+          <span class="icon">&#128214;</span>
+          <span class="btn-label">Long Qs</span>
+        </a>
+        <button id="btn-stats" class="btn btn-ghost" type="button" title="View module-wise performance">
+          <span class="icon">&#128202;</span>
+          <span class="btn-label">Analytics</span>
+        </button>
+        <button id="btn-theme" class="btn btn-ghost" type="button" title="Toggle Light/Dark theme" aria-label="Toggle theme">
+          <span id="theme-icon" class="icon">&#9790;</span>
+        </button>
+        <button id="btn-reset" class="btn btn-danger-outline" type="button" title="Reset quiz progress">
+          <span class="icon">&#8635;</span>
+          <span class="btn-label">Reset</span>
+        </button>
+        <button id="btn-toggle-palette" class="btn btn-primary mobile-only" type="button">
+          <span>Questions</span>
+          <span id="mobile-palette-count" class="pill-mini">0/205</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress & Stats Strip -->
+    <section class="stats-strip" aria-label="Quiz progress">
+      <div class="stats-metrics">
+        <div class="metric">
+          <span class="metric-label">Completed</span>
+          <strong id="stat-answered" class="metric-val">0 / 205</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">1st Try</span>
+          <strong id="stat-correct" class="metric-val text-success">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Multi-Try</span>
+          <strong id="stat-multi" class="metric-val text-info">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Wrong / Trying</span>
+          <strong id="stat-wrong" class="metric-val text-danger">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">1st-Try Acc.</span>
+          <strong id="stat-accuracy" class="metric-val">&mdash;</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Marked</span>
+          <strong id="stat-marked" class="metric-val text-warning">0</strong>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-bar-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Filter & Mode Bar -->
+    <section class="controls-bar" aria-label="Filters and Quiz Mode">
+      <div class="control-group">
+        <label for="select-module" class="control-label">Module</label>
+        <select id="select-module" class="select-input">
+          <option value="ALL">All Modules (205)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="select-mode" class="control-label">Mode</label>
+        <select id="select-mode" class="select-input">
+          <option value="practice">Practice (Instant Feedback)</option>
+          <option value="exam">Exam (Score on Submit)</option>
+        </select>
+      </div>
+
+      <div class="status-pills" role="tablist" aria-label="Question status filter">
+        <button class="pill-btn active" data-filter="all" type="button">All</button>
+        <button class="pill-btn" data-filter="unanswered" type="button">Unanswered</button>
+        <button class="pill-btn" data-filter="marked" type="button">Marked</button>
+        <button class="pill-btn" data-filter="multi" type="button">Multi-Try</button>
+        <button class="pill-btn" data-filter="incorrect" type="button">Wrong</button>
+        <button class="pill-btn" data-filter="correct" type="button">1st-Try</button>
+      </div>
+
+      <div id="exam-submit-wrap" class="exam-submit-wrap hidden">
+        <button id="btn-submit-exam" class="btn btn-success" type="button">Finish &amp; Grade Exam</button>
+        <button id="btn-resume-exam" class="btn btn-ghost hidden" type="button">Unlock Answers</button>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Question Card Area -->
+      <section class="question-pane" aria-live="polite">
+        <div id="empty-filter-state" class="card empty-state hidden">
+          <h2>No questions match this filter</h2>
+          <p>Try switching back to <strong>All</strong> or choosing another module.</p>
+          <button id="btn-clear-filters" class="btn btn-primary" type="button">Show All Questions</button>
+        </div>
+
+        <article id="question-card" class="card question-card">
+          <div class="q-header">
+            <div class="q-meta-badges">
+              <span id="q-number-badge" class="badge badge-primary">Q1</span>
+              <span id="q-module-badge" class="badge badge-neutral">Module I</span>
+              <span id="q-co-badge" class="badge badge-neutral">CO1</span>
+              <span id="q-status-badge" class="badge hidden"></span>
+            </div>
+            <button id="btn-mark" class="btn-mark" type="button" aria-pressed="false" title="Mark question for review (Shortcut: M)">
+              <span class="star-icon">&#9734;</span>
+              <span id="mark-label">Mark</span>
+            </button>
+          </div>
+
+          <h2 id="q-text" class="q-text">Loading questions...</h2>
+
+          <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer options"></div>
+
+          <div id="feedback-banner" class="feedback-banner hidden"></div>
+
+          <div class="q-footer">
+            <div class="nav-buttons">
+              <button id="btn-prev" class="btn btn-secondary" type="button">&larr; Previous</button>
+              <button id="btn-next" class="btn btn-primary" type="button">Next &rarr;</button>
+            </div>
+            <div class="util-buttons">
+              <button id="btn-clear-one" class="btn btn-ghost" type="button" title="Clear answer for this question">Clear Answer</button>
+              <span class="kbd-hint desktop-only">Keys: 1&ndash;4 / A&ndash;D &bull; &larr;/&rarr; &bull; M</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Desktop Side Navigator / Mobile Slide-over Drawer -->
+      <aside id="palette-drawer" class="palette-drawer" aria-label="Question navigator">
+        <div class="palette-header">
+          <div>
+            <h3>Question Palette</h3>
+            <p id="palette-subtitle" class="palette-sub">Showing 205 of 205</p>
+          </div>
+          <button id="btn-close-palette" class="btn btn-ghost mobile-only" type="button" aria-label="Close navigator">&times;</button>
+        </div>
+
+        <div class="palette-legend">
+          <span><i class="dot dot-current"></i>Current</span>
+          <span><i class="dot dot-correct"></i>1st-Try</span>
+          <span><i class="dot dot-multi"></i>Multi-Try</span>
+          <span><i class="dot dot-wrong"></i>Wrong</span>
+          <span><i class="dot dot-answered"></i>Exam Ans</span>
+          <span><i class="dot dot-marked"></i>Marked</span>
+        </div>
+
+        <div id="palette-grid" class="palette-grid"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Backdrop for mobile drawer -->
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+
+  <!-- Analytics Modal -->
+  <div id="modal-analytics" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="analytics-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="analytics-title">Module-wise Performance Breakdown</h2>
+        <button id="btn-close-analytics" class="btn btn-ghost" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="analytics-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modal-reset" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="reset-title">Reset Quiz Progress?</h2>
+        <button id="btn-close-reset" class="btn btn-ghost" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Choose what you want to reset from browser storage:</p>
+        <div class="reset-actions">
+          <button id="btn-reset-answers" class="btn btn-danger" type="button">Reset Answers Only (Keep Marked)</button>
+          <button id="btn-reset-all" class="btn btn-danger-outline" type="button">Reset Everything (Answers + Marked)</button>
+          <button id="btn-cancel-reset" class="btn btn-secondary" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local file:// fallback dataset + application logic -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
